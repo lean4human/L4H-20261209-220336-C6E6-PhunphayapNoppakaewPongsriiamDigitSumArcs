@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The base b = 2 and starting point n = 1 meet the bounds with equality. Base b = 1 and starting point n = 0 fall outside the stated range.",
+      "clause": "positive-parameter-domain",
+      "conclusion": "The two implications introduce the base and starting-point bounds for the single proposition containing the infinitude and density assertions.",
+      "definitions": "Natural numbers satisfying the two bounds enumerate precisely the positive integer starting points and the integer bases at least two.",
+      "dependencies": "The base and starting integer use the natural-number order. The source bounds appear in the statement preceding Theorem 1 and carry through Question 3.",
+      "hypotheses": "The formulas 2 ≤ b and 1 ≤ n state the same lower bounds as the prose. The target imposes these before forming the outgoing set.",
+      "nonvacuity": "The pair b = 2 and n = 1 meets both hypotheses and hence gives an instance of each conclusion.",
+      "quantifiers": "Both parameters are universally quantified before either conclusion, so both obligations hold for each admissible pair.",
+      "scope_and_credit": "The paper authors establish the base and starting-vertex conventions in sections 1 and 2, and Question 3 uses those conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least positive endpoint is allowed when witnessed. Endpoint zero and witness zero are excluded by the two explicit inequalities.",
+      "clause": "digit-sum-outgoing-arc",
+      "conclusion": "The comprehension defines exactly the positive endpoints reached by a single digit-sum arc from n, as in the definition of Out in section 1.",
+      "definitions": "The digit sum is the sum of the entire digit list Nat.digits b N, including the units digit. Divisibility is from n to its witnessing multiple N.",
+      "dependencies": "The definition uses natural-number divisibility and the Mathlib base-b digit list. Section 1 and the worked digit-sum examples identify the sum over all digits.",
+      "hypotheses": "The set comprehension requires 0 < u and 0 < N along with n dividing N and equality between the base-b digit sum of N and u.",
+      "nonvacuity": "Taking N = n gives a positive multiple of n and the digit sum of n is positive in the permitted bases, so the arc predicate has a witness.",
+      "quantifiers": "Each candidate endpoint u is tested individually, with an existential witness N that may depend on b, n and u.",
+      "scope_and_credit": "The paper authors provide the arc and digit-sum definitions on pages 2 and 3. The pinned upstream Out has the same membership predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equality the strict comparison is false. If the gcd is one and the digit sum is at least two, the right side holds as in the paper’s affirmative case.",
+      "clause": "exception-set-infinitude",
+      "conclusion": "Set infinitude holds if and only if the gcd of b minus one and n is strictly less than the digit sum of n, so both directions are required.",
+      "definitions": "The difference removes exactly those endpoints divisible by the digit sum of n. Its elements are therefore precisely the positive members of A intersected with Out.",
+      "dependencies": "The source defines A in Question 3. Theorem 1 supplies the gcd obstruction and Theorem 2 supplies the inclusion of positive digit-sum multiples.",
+      "hypotheses": "The ranges b ≥ 2 and n ≥ 1 govern the biconditional. The gcd is computed with b minus one and n, and the digit sum uses the same base b.",
+      "nonvacuity": "The admissible pair b = 2, n = 3 satisfies the strict comparison, while b = 3, n = 2 lies on the equality boundary.",
+      "quantifiers": "For every admissible base and starting point, the biconditional relates infinitude of an entire set of endpoints to a comparison of two fixed naturals.",
+      "scope_and_credit": "Question 3 belongs to the three paper authors. The full necessary and sufficient criterion is credited to the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound on n ensures that the gcd is positive. Gcd one gives limit one, and the equality case of the strict comparison still has its density obligation.",
+      "clause": "whole-outgoing-set-density",
+      "conclusion": "The real counting ratio tends to one divided by the gcd, which gives existence and value of the natural density of the whole outgoing set.",
+      "definitions": "The counted set is the intersection of the entire outgoing set with the inclusive interval from 1 through x. Its cardinal is taken in the reals for division.",
+      "dependencies": "The target uses Set.Icc, Set.ncard and Filter.Tendsto. The fixed upstream claim contains the same real-valued limit with the same count.",
+      "hypotheses": "The limit follows from the ambient base and starting-vertex hypotheses in the frozen proposition. The preceding infinitude biconditional is its fellow conjunct.",
+      "nonvacuity": "Both gcd one and gcd greater than one occur for admissible inputs, for example at b = 2, n = 3 and b = 3, n = 2 respectively.",
+      "quantifiers": "For every admissible pair, the limit is taken along natural cutoffs tending to infinity after the base and starting vertex have been fixed.",
+      "scope_and_credit": "The original density question follows the infinitude case on page 10. The pinned team theorem supplies the uniform value retained in the frozen README.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cutoff x = 1 can count endpoint one. The Lean function is total at x = 0, which is outside the positive tail used for the limit.",
+      "clause": "positive-cutoff-real-count-ratio",
+      "conclusion": "The displayed fraction counts exactly the relevant endpoints and the Tendsto clause compares its limit with the real reciprocal of the gcd.",
+      "definitions": "Set.Icc 1 x includes exactly the integers from 1 through x. The cardinal is cast to real numbers and the denominator is the real coercion of x.",
+      "dependencies": "The frozen formula uses elementary finite counts and real division. The upstream claim uses the same interval and natural atTop filter.",
+      "hypotheses": "Arc membership already requires a positive endpoint. The interval repeats that lower bound and adds the inclusive requirement that the endpoint be at most x.",
+      "nonvacuity": "Every positive cutoff gives a finite interval independently of the cardinality of the outgoing set, so each counting ratio on the tail is defined.",
+      "quantifiers": "Once the parameters are fixed, x varies through natural numbers atTop. Positive cutoffs form a tail, giving the positive-integer limit stated in the README.",
+      "scope_and_credit": "This count spells out the natural density of Out asked for by the paper and is the interval convention used by the fixed formal solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5dfdb6322906b19e10de71775600fa702a8f7ca7c3250f2c115666b6dbc662c6",
+  "repository": "lean4human/L4H-20261209-220336-C6E6-PhunphayapNoppakaewPongsriiamDigitSumArcs",
+  "reviewer_operation": "site-review-w3gtCjFijMtKN7-8Kx10iH-mycrPGnx02BOYsCUt5ao",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean agree on both universal parameters and their bounds, the complete digit sum, the outgoing direction and both positivity conditions, the exceptional set obtained by removing digit-sum multiples, the strict-gcd biconditional, and the real limit of the full outgoing count in the inclusive interval. Question 3 on page 10 asks the density follow-up in the infinitude case, and the frozen text explicitly records the uniform solution supplied by the fixed TrureTuring declaration. The paper’s partial answers and the team’s general statement retain their respective attribution.",
+  "source_digest": "50fe76edc7f6886852f883796f09ed1ca0968cc5ade33fa8deb8dba6e1c3ca62",
+  "target_id": "proposition"
+}

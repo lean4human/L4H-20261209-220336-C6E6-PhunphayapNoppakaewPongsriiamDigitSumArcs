@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The parameters $b,n$ are integers with $b\\ge 2$ and $n\\ge 1$. Both the arc endpoint $u$ and the witnessing multiple $N$ are positive integers. The limit uses real division and counts only positive integer endpoints at most $x$.",
+      "id": "positive-parameter-domain",
+      "lean_fragment": "  ∀ b n : ℕ, 2 ≤ b → 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer base $b\\ge 2$ and positive integer $n$, let $s_b(N)$ be the sum of the base-$b$ digits of $N$. Write $s=s_b(n)$ and $d=\\gcd(b-1,n)$. An outgoing $s_b$-arc from $n$ reaches a positive integer $u$ if some positive multiple $N$ of $n$ satisfies $s_b(N)=u$. Let $\\operatorname{Out}(s_b,n)$ be the set of all such $u$, and let $A$ be the set of positive integers not divisible by $s$.",
+      "id": "digit-sum-outgoing-arc",
+      "lean_fragment": "    let out : Set ℕ :=\n      {u | 0 < u ∧ ∃ N : ℕ, 0 < N ∧ n ∣ N ∧ (Nat.digits b N).sum = u}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $A\\cap\\operatorname{Out}(s_b,n)$ is infinite if and only if $d<s$. Prove also that for every such $b,n$, the natural density of $\\operatorname{Out}(s_b,n)$ exists and equals $1/d$. In other words,",
+      "id": "exception-set-infinitude",
+      "lean_fragment": "    ((out \\ {u | (Nat.digits b n).sum ∣ u}).Infinite ↔\n      Nat.gcd (b - 1) n < (Nat.digits b n).sum) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $A\\cap\\operatorname{Out}(s_b,n)$ is infinite if and only if $d<s$. Prove also that for every such $b,n$, the natural density of $\\operatorname{Out}(s_b,n)$ exists and equals $1/d$. In other words,\n$$\\lim_{x\\to\\infty}\\frac{\\#\\bigl(\\operatorname{Out}(s_b,n)\\cap[1,x]\\bigr)}{x}=\\frac{1}{d},$$\nwhere $x$ tends to infinity through positive integers.",
+      "id": "whole-outgoing-set-density",
+      "lean_fragment": "      Tendsto (fun x : ℕ => (((out ∩ Set.Icc 1 x).ncard : ℝ) / x))\n        atTop (𝓝 (1 / (Nat.gcd (b - 1) n : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters $b,n$ are integers with $b\\ge 2$ and $n\\ge 1$. Both the arc endpoint $u$ and the witnessing multiple $N$ are positive integers. The limit uses real division and counts only positive integer endpoints at most $x$.",
+      "id": "positive-cutoff-real-count-ratio",
+      "lean_fragment": "      Tendsto (fun x : ℕ => (((out ∩ Set.Icc 1 x).ncard : ℝ) / x))\n        atTop (𝓝 (1 / (Nat.gcd (b - 1) n : ℝ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c27e4ae49b1558a01bf131d16bfc68bd2ebd0ecc",
+  "reading": {
+    "en": {
+      "contribution": "Provide a Lean proof of the frozen proposition by citing the fixed TrureTuring result. The proof covers the infinitude biconditional and the real limit computing natural density for every admissible pair of parameters.",
+      "credit": "Phakhinkon Napp Phunphayap, Passawan Noppakaew, and Prapanpong Pongsriiam posed Question 3 in arXiv:2303.13017v1, section 3, page 10. Their Theorems 1 and 2 give the gcd restriction, cofiniteness for gcd one, and the inclusion of all positive multiples of the starting digit sum. TrureTuring supplies the general criterion and uniform density in the cited fixed result.",
+      "motivation": "Question 3 asks when infinitely many outgoing digit-sum arc endpoints escape the positive multiples already guaranteed by Theorem 2, and then asks whether the whole outgoing set has a natural density. The frozen target uses the uniform density conclusion of the fixed TrureTuring theorem for all admissible parameters.",
+      "statement": "For each integer base $b\\ge 2$ and positive integer $n$, let $s_b(N)$ be the sum of the base-$b$ digits of $N$. Write $s=s_b(n)$ and $d=\\gcd(b-1,n)$. An outgoing $s_b$-arc from $n$ reaches a positive integer $u$ if some positive multiple $N$ of $n$ satisfies $s_b(N)=u$. Let $\\operatorname{Out}(s_b,n)$ be the set of all such $u$, and let $A$ be the set of positive integers not divisible by $s$.\n\nProve that $A\\cap\\operatorname{Out}(s_b,n)$ is infinite if and only if $d<s$. Prove also that for every such $b,n$, the natural density of $\\operatorname{Out}(s_b,n)$ exists and equals $1/d$. In other words,\n$$\\lim_{x\\to\\infty}\\frac{\\#\\bigl(\\operatorname{Out}(s_b,n)\\cap[1,x]\\bigr)}{x}=\\frac{1}{d},$$\nwhere $x$ tends to infinity through positive integers.",
+      "title": "Phunphayap–Noppakaew–Pongsriiam Question 3 on outgoing digit-sum arcs and their density"
+    },
+    "zh": {
+      "contribution": "引用固定的 TrureTuring 声明证明冻结 Lean 命题，完整覆盖无限性的充要判据，以及每组允许参数下整个出弧集合的实数计数比极限。",
+      "credit": "Phakhinkon Napp Phunphayap、Passawan Noppakaew 与 Prapanpong Pongsriiam 在 arXiv:2303.13017v1 第 3 节第 10 页提出第 3 问。原文定理 1 给出最大公因数的整除约束及最大公因数为一时的余有限性，定理 2 给出所有数位和的正倍数。一般判据和统一密度由所引固定 TrureTuring 声明给出。",
+      "motivation": "第 3 问在定理 2 已保证起点数位和的所有正倍数可达的基础上，询问何时有无穷多个不被起点数位和整除的可达终点，继而问整个出弧集合的自然密度。冻结目标采用固定 TrureTuring 定理对全部允许参数成立的统一密度结论。",
+      "statement": "给定整数底数 $b\\ge 2$ 和正整数 $n$，令 $s_b(N)$ 为 $N$ 的 $b$ 进制数位和，并记 $s=s_b(n)$、$d=\\gcd(b-1,n)$。如果存在 $n$ 的正倍数 $N$ 满足 $s_b(N)=u$，就说从 $n$ 有一条指向正整数 $u$ 的 $s_b$-弧。令 $\\operatorname{Out}(s_b,n)$ 为所有这类 $u$ 的集合，$A$ 为不能被 $s$ 整除的正整数集合。\n\n证明 $A\\cap\\operatorname{Out}(s_b,n)$ 为无限集，当且仅当 $d<s$。并证明对每组这样的 $b,n$，$\\operatorname{Out}(s_b,n)$ 的自然密度存在且等于 $1/d$，即\n$$\\lim_{x\\to\\infty}\\frac{\\#\\bigl(\\operatorname{Out}(s_b,n)\\cap[1,x]\\bigr)}{x}=\\frac{1}{d},$$\n其中 $x$ 沿正整数趋于无穷。",
+      "title": "Phunphayap、Noppakaew 与 Pongsriiam 第 3 问：数位和出弧及其自然密度"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-220336-C6E6-PhunphayapNoppakaewPongsriiamDigitSumArcs",
+  "review_scope": {
+    "boundary_cases": "Base two and starting point one are included. When the gcd equals the digit sum, the strict inequality is false and the density still applies. Positive cutoff in the prose and a natural cutoff atTop in Lean give the same limit.",
+    "correspondence": {
+      "conclusion": "The first conjunct is infinitude of the exceptional endpoints if and only if the gcd is strictly smaller than the starting digit sum. The second conjunct gives natural density equal to the reciprocal of that gcd for every admissible b and n.",
+      "correspondence": "With out restricted to positive endpoints, A intersected with Out is exactly out minus the multiples of the digit sum. The Lean interval is inclusive from 1 to x and its finite count is cast to the reals before division.",
+      "definitions": "The digit sum sums every base-b digit. The outgoing set takes positive endpoints reached from n using a positive multiple N of n whose digit sum equals that endpoint. A consists of positive integers outside the multiples of the digit sum of n.",
+      "hypotheses": "The two universal natural-number binders with the bounds 2 ≤ b and 1 ≤ n give exactly the allowed integer base and starting vertex. The arc predicate explicitly requires both its endpoint and its witness to be positive.",
+      "reviewer": "site-review-w3gtCjFijMtKN7-8Kx10iH-mycrPGnx02BOYsCUt5ao",
+      "scope": "Question 3 phrases density as a follow-up in the infinitude case. The frozen README and fixed upstream theorem give density uniformly, which includes that case and the equality boundary. The remaining numbered questions have separate mathematical conclusions.",
+      "source_statement": "ArXiv v1, section 3, Question 3, p. 10, asks for a necessary and sufficient criterion for infinitude of the intersection with A and follows with a density question about the whole outgoing set. The frozen README specifies the uniform solution."
+    },
+    "dependencies": "The frozen target imports Mathlib for Nat.digits, Nat.gcd, set operations and Filter.Tendsto. The proposed solution cites the separately pinned TrureTuring result after expanding its claim and outgoing-set definitions.",
+    "domains": "The base, starting integer, endpoint, witness and cutoff are integer quantities with the stated lower bounds. Set membership is over natural numbers, the finite interval count is natural, and the ratio and its limit are real.",
+    "nonvacuity": "For b = 2 and n = 3 the digit sum is two and the gcd is one. For b = 3 and n = 2 both quantities are two. The admissible range therefore includes both sides of the strict comparison. Taking N = n always supplies a positive outgoing endpoint.",
+    "preparer": "site-publication-c27e4ae49b1558a01bf131d16bfc68bd2ebd0ecc",
+    "reviewer": "site-review-w3gtCjFijMtKN7-8Kx10iH-mycrPGnx02BOYsCUt5ao",
+    "source_sha256": "50fe76edc7f6886852f883796f09ed1ca0968cc5ade33fa8deb8dba6e1c3ca62",
+    "target_digest": "905345e9877a5ee061567e1a9bbb1803da1614b87f25e1472c545b5b1e65e2ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Phakhinkon Napp Phunphayap",
+      "Passawan Noppakaew",
+      "Prapanpong Pongsriiam"
+    ],
+    "locator": "arXiv:2303.13017v1, §3, Question 3, printed and PDF p. 10. Arc and digit-sum definitions are on pp. 2–3, and the multiple inclusion is Theorem 2 on p. 5.",
+    "path": "README.md",
+    "prior_credit": "The three authors posed Question 3 in the 2023 preprint. Theorem 2 puts every positive multiple of the digit sum of n in the outgoing set. Theorem 1 gives the gcd obstruction and cofiniteness when the gcd is 1, and Question 3 explicitly records the affirmative subcase with gcd 1 and digit sum at least 2. The fixed TrureTuring declaration proves the criterion and the density for all admissible bases and positive integers.",
+    "revision": "c27e4ae49b1558a01bf131d16bfc68bd2ebd0ecc",
+    "sha256": "50fe76edc7f6886852f883796f09ed1ca0968cc5ade33fa8deb8dba6e1c3ca62"
+  },
+  "source_digest": "50fe76edc7f6886852f883796f09ed1ca0968cc5ade33fa8deb8dba6e1c3ca62",
+  "sources": {
+    "README.md": {
+      "sha256": "50fe76edc7f6886852f883796f09ed1ca0968cc5ade33fa8deb8dba6e1c3ca62"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\n\n/-- Question 3 of arXiv:2303.13017v1, in its uniform form. -/\ndef wishpool_target_prop : Prop :=\n  ∀ b n : ℕ, 2 ≤ b → 1 ≤ n →\n    let out : Set ℕ :=\n      {u | 0 < u ∧ ∃ N : ℕ, 0 < N ∧ n ∣ N ∧ (Nat.digits b N).sum = u}\n    ((out \\ {u | (Nat.digits b n).sum ∣ u}).Infinite ↔\n      Nat.gcd (b - 1) n < (Nat.digits b n).sum) ∧\n      Tendsto (fun x : ℕ => (((out ∩ Set.Icc 1 x).ncard : ℝ) / x))\n        atTop (𝓝 (1 / (Nat.gcd (b - 1) n : ℝ)))\n",
+    "state": "preparing",
+    "target_digest": "905345e9877a5ee061567e1a9bbb1803da1614b87f25e1472c545b5b1e65e2ff"
+  },
+  "target_id": "proposition"
+}

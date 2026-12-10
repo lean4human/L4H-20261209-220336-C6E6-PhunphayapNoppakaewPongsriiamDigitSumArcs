@@ -24,6 +24,30 @@
           "value": "无限性判据只需比较 $s_b(n)$ 与一个最大公因数。自然密度给出从 $n$ 经数位和弧可达的正整数所占的极限比例。"
         }
       },
+      "review": {
+        "boundary_cases": "Base two and starting point one are included. When the gcd equals the digit sum, the strict inequality is false and the density still applies. Positive cutoff in the prose and a natural cutoff atTop in Lean give the same limit.",
+        "correspondence": {
+          "conclusion": "The first conjunct is infinitude of the exceptional endpoints if and only if the gcd is strictly smaller than the starting digit sum. The second conjunct gives natural density equal to the reciprocal of that gcd for every admissible b and n.",
+          "correspondence": "With out restricted to positive endpoints, A intersected with Out is exactly out minus the multiples of the digit sum. The Lean interval is inclusive from 1 to x and its finite count is cast to the reals before division.",
+          "definitions": "The digit sum sums every base-b digit. The outgoing set takes positive endpoints reached from n using a positive multiple N of n whose digit sum equals that endpoint. A consists of positive integers outside the multiples of the digit sum of n.",
+          "hypotheses": "The two universal natural-number binders with the bounds 2 ≤ b and 1 ≤ n give exactly the allowed integer base and starting vertex. The arc predicate explicitly requires both its endpoint and its witness to be positive.",
+          "reviewer": "site-review-w3gtCjFijMtKN7-8Kx10iH-mycrPGnx02BOYsCUt5ao",
+          "scope": "Question 3 phrases density as a follow-up in the infinitude case. The frozen README and fixed upstream theorem give density uniformly, which includes that case and the equality boundary. The remaining numbered questions have separate mathematical conclusions.",
+          "source_statement": "ArXiv v1, section 3, Question 3, p. 10, asks for a necessary and sufficient criterion for infinitude of the intersection with A and follows with a density question about the whole outgoing set. The frozen README specifies the uniform solution."
+        },
+        "dependencies": "The frozen target imports Mathlib for Nat.digits, Nat.gcd, set operations and Filter.Tendsto. The proposed solution cites the separately pinned TrureTuring result after expanding its claim and outgoing-set definitions.",
+        "domains": "The base, starting integer, endpoint, witness and cutoff are integer quantities with the stated lower bounds. Set membership is over natural numbers, the finite interval count is natural, and the ratio and its limit are real.",
+        "evidence": {
+          "audit_sha256": "b8a534e337e6c06581fd171ee320e1ac7d5bb7e9ee6fc3b642995ccfbf200ae5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5dfdb6322906b19e10de71775600fa702a8f7ca7c3250f2c115666b6dbc662c6"
+        },
+        "nonvacuity": "For b = 2 and n = 3 the digit sum is two and the gcd is one. For b = 3 and n = 2 both quantities are two. The admissible range therefore includes both sides of the strict comparison. Taking N = n always supplies a positive outgoing endpoint.",
+        "preparer": "site-publication-c27e4ae49b1558a01bf131d16bfc68bd2ebd0ecc",
+        "reviewer": "site-review-w3gtCjFijMtKN7-8Kx10iH-mycrPGnx02BOYsCUt5ao",
+        "source_sha256": "50fe76edc7f6886852f883796f09ed1ca0968cc5ade33fa8deb8dba6e1c3ca62",
+        "target_digest": "905345e9877a5ee061567e1a9bbb1803da1614b87f25e1472c545b5b1e65e2ff"
+      },
       "source": {
         "authors": [
           "Phakhinkon Napp Phunphayap",
@@ -36,7 +60,7 @@
         "revision": "c27e4ae49b1558a01bf131d16bfc68bd2ebd0ecc",
         "sha256": "50fe76edc7f6886852f883796f09ed1ca0968cc5ade33fa8deb8dba6e1c3ca62"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "905345e9877a5ee061567e1a9bbb1803da1614b87f25e1472c545b5b1e65e2ff"
     }
   }
